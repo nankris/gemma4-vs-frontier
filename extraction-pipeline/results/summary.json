@@ -1,0 +1,373 @@
+{
+  "pipeline": [
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 4,
+      "accepted_wrong": 1,
+      "field_correct": 24,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 4,
+      "accepted_wrong": 1,
+      "field_correct": 24,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 4,
+      "accepted_wrong": 1,
+      "field_correct": 24,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 4,
+      "correct": 3,
+      "accepted_wrong": 1,
+      "field_correct": 23,
+      "ci": [
+        0.23071993220883708,
+        0.8823817688407467
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 2,
+      "stage": "strict",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 2,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 3,
+      "accepted_wrong": 2,
+      "field_correct": 23,
+      "ci": [
+        0.23071993220883708,
+        0.8823817688407467
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 2,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 3,
+      "accepted_wrong": 2,
+      "field_correct": 23,
+      "ci": [
+        0.23071993220883708,
+        0.8823817688407467
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 3,
+      "stage": "strict",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 3,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 2,
+      "accepted_wrong": 3,
+      "field_correct": 22,
+      "ci": [
+        0.1176182311592533,
+        0.769280067791163
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 3,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 2,
+      "accepted_wrong": 3,
+      "field_correct": 22,
+      "ci": [
+        0.1176182311592533,
+        0.769280067791163
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "historical_first_block",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    }
+  ],
+  "baseline": {
+    "original_full": {
+      "correct": 5,
+      "n": 5,
+      "families": {
+        "original": {
+          "correct": 5,
+          "n": 5
+        }
+      },
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    "original_without_length_limit": {
+      "correct": 4,
+      "n": 5,
+      "families": {
+        "original": {
+          "correct": 4,
+          "n": 5
+        }
+      },
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    "fixtures_full": {
+      "correct": 120,
+      "n": 120,
+      "families": {
+        "ordinary": {
+          "correct": 20,
+          "n": 20
+        },
+        "long_bold": {
+          "correct": 20,
+          "n": 20
+        },
+        "nonnumeric_bold": {
+          "correct": 20,
+          "n": 20
+        },
+        "heading_order": {
+          "correct": 20,
+          "n": 20
+        },
+        "image_repeat": {
+          "correct": 20,
+          "n": 20
+        },
+        "source_heading": {
+          "correct": 20,
+          "n": 20
+        }
+      }
+    },
+    "fixtures_without_length_limit": {
+      "correct": 100,
+      "n": 120,
+      "families": {
+        "ordinary": {
+          "correct": 20,
+          "n": 20
+        },
+        "long_bold": {
+          "correct": 0,
+          "n": 20
+        },
+        "nonnumeric_bold": {
+          "correct": 20,
+          "n": 20
+        },
+        "heading_order": {
+          "correct": 20,
+          "n": 20
+        },
+        "image_repeat": {
+          "correct": 20,
+          "n": 20
+        },
+        "source_heading": {
+          "correct": 20,
+          "n": 20
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "raw/gemma-think.jsonl": "77ddf365b060cd6ec56f11cd11676674c34acd8441d0cf0d93a925b889bca5dc",
+    "raw/gemma.jsonl": "706c0cd154fa240556cbef19686cf2104c320b45f4b84638d8531a49935db573",
+    "raw/gpt-5.6-sol.jsonl": "580dad89d228d4ca3072624934304d3d5bb3bff56baae7938f3bf354cfff2bf3",
+    "raw/gpt-6-astra.jsonl": "10bd07ec324a6d145dd1db8e6db935d35d51b689475612c73842460abee10e04",
+    "tasks/extract.json": "8ad92180b38c218f4316212510d745ee85cc86b6ad7be80cc7947b9f9e5c41dc"
+  },
+  "elapsed_seconds": 0.0070704009995097294,
+  "peak_rss_kib": 16536
+}

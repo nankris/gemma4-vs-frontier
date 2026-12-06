@@ -1,0 +1,489 @@
+{
+  "originals": {
+    "n": 5,
+    "ref_equals_gold": 5,
+    "parser_equals_ref": 5,
+    "detail": [
+      {
+        "id": "ex1",
+        "ref_vs_gold": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        },
+        "parser_vs_ref": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        }
+      },
+      {
+        "id": "ex2",
+        "ref_vs_gold": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        },
+        "parser_vs_ref": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        }
+      },
+      {
+        "id": "ex3",
+        "ref_vs_gold": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        },
+        "parser_vs_ref": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        }
+      },
+      {
+        "id": "ex4",
+        "ref_vs_gold": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        },
+        "parser_vs_ref": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        }
+      },
+      {
+        "id": "ex5",
+        "ref_vs_gold": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        },
+        "parser_vs_ref": {
+          "title": true,
+          "section_headings": true,
+          "image_count": true,
+          "first_bold_number": true,
+          "has_source_code_section": true
+        }
+      }
+    ]
+  },
+  "fixtures": {
+    "n": 120,
+    "ref_equals_gold": 120,
+    "parser_equals_ref": 120,
+    "ref_without_limit_equals_gold": null
+  },
+  "edge": [
+    {
+      "name": "h2_in_code_fence",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "section_headings"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A",
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A",
+          "Not a heading",
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "h2_no_space",
+      "parser_equals_ref": true,
+      "differing_fields": [],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "h2_indented_1space",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "section_headings"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A",
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "h2_indented_4space_code",
+      "parser_equals_ref": true,
+      "differing_fields": [],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "bold_in_code_span",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "first_bold_number"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "4 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "9 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "bold_in_code_fence",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "first_bold_number"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "4 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "9 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "bold_split_lines",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "first_bold_number"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "underscore_bold",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "first_bold_number"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "5 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "h1_in_fence_first",
+      "parser_equals_ref": true,
+      "differing_fields": [],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "setext_h2",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "section_headings"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "**3 ms**\nA heading",
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "B"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "trailing_hashes",
+      "parser_equals_ref": false,
+      "differing_fields": [
+        "section_headings"
+      ],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A ##"
+        ],
+        "image_count": 0,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    },
+    {
+      "name": "image_marker_in_fence",
+      "parser_equals_ref": true,
+      "differing_fields": [],
+      "ref": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 2,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      },
+      "parser": {
+        "title": "T",
+        "section_headings": [
+          "A"
+        ],
+        "image_count": 2,
+        "first_bold_number": "3 ms",
+        "has_source_code_section": false
+      }
+    }
+  ],
+  "model_rescoring": [
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 4,
+      "correct_vs_commonmark_ref": 4
+    },
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 4,
+      "correct_vs_commonmark_ref": 4
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 0,
+      "correct_vs_commonmark_ref": 0
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 3,
+      "correct_vs_commonmark_ref": 3
+    },
+    {
+      "model": "gemma",
+      "response": 2,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 3,
+      "correct_vs_commonmark_ref": 3
+    },
+    {
+      "model": "gemma",
+      "response": 2,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 3,
+      "correct_vs_commonmark_ref": 3
+    },
+    {
+      "model": "gemma",
+      "response": 3,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 2,
+      "correct_vs_commonmark_ref": 2
+    },
+    {
+      "model": "gemma",
+      "response": 3,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 2,
+      "correct_vs_commonmark_ref": 2
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 5,
+      "correct_vs_commonmark_ref": 5
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 5,
+      "correct_vs_commonmark_ref": 5
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "fence_removed",
+      "correct_vs_saved_gold": 5,
+      "correct_vs_commonmark_ref": 5
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "historical_first_block",
+      "correct_vs_saved_gold": 5,
+      "correct_vs_commonmark_ref": 5
+    }
+  ],
+  "edge_summary": {
+    "n": 12,
+    "parser_equals_ref": 4
+  }
+}

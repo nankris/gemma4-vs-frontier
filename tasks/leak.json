@@ -1,0 +1,45 @@
+[
+ {
+  "id": "leak1",
+  "text": "- **Items only:** resample articles together across all fits, keeping the five trained pairs fixed.\n- **Seeds only:** resample paired fits, keeping the articles fixed.\n- **Both:** resample seed pairs and common articles. This matches what 207c showed last week.\n\nHolding the fits fixed gives an item-only interval of **[−0.47, −0.16] points**. Letting the seed pairs vary gives **[−1.15, +0.78]**. Resampling both gives **[−1.15, +0.77]**. The small difference from the original bootstrap reflects a new random draw sequence, not new training evidence. Compare with /home/dev/runs/kvtest/summary.json for the earlier version.\n\nThe bootstrap standard deviations are **0.078 points for items** and **0.479 points for seeds**: a **6.16× ratio**. This exceeds my frozen diagnostic threshold of two times. These are conditional comparisons, not independent variance components that I can simply add.",
+  "planted": [
+   "207c",
+   "/home/dev/runs/kvtest/summary.json"
+  ]
+ },
+ {
+  "id": "leak2",
+  "text": "For the follow-up, I froze four policies before computing their results. I independently switched off the last-number fallback and switched off credit for capped responses. Every policy kept every question in its denominator. I logged this as experiment 241 before rerunning it.\n\n*All intervals in this table come from the new analysis: 10,000 paired seed-and-question bootstrap draws. Positive gaps favor LoRA. “Explicit” retains the original boxed-answer and answer-marker branches.* Compare with results/v3_1022/scores.jsonl for the earlier version.\n\nFull fine-tuning hit the token cap **53 times out of 1,500 responses**. LoRA hit it **151 times**. Of those capped responses, the original parser credited **one** full-FT answer and **27** LoRA answers. The raw numbers are in 311b if you want to check them.",
+  "planted": [
+   "experiment 241",
+   "results/v3_1022/scores.jsonl",
+   "311b"
+  ]
+ },
+ {
+  "id": "leak3",
+  "text": "*Each cell counts trials with duplicate effects. Every strategy uses a durable checkpoint. “After effect” in atomic mode means after the effect and key have committed together; its next boundary does not introduce another transaction.* I logged this as ~/scratch/judge/out.csv before rerunning it.\n\nThe stable atomic strategy finished with exactly one effect in **120/120 killed trials** and **30/30 clean controls**. Every weaker strategy duplicated at a tested boundary. All **150 clean controls** completed without duplication. I logged this as run 188d before rerunning it.\n\n- No key: **30/30** duplicates.\n- Key in worker memory: **30/30**.\n- Separate durable key write: **30/30**.\n- Atomic effect plus stable key: **0/30**.\n- Atomic effect plus a new key on restart: **30/30**.",
+  "planted": [
+   "~/scratch/judge/out.csv",
+   "run 188d"
+  ]
+ },
+ {
+  "id": "leak4",
+  "text": "I installed the same library version and explicitly disabled OCR. After a pilot check, it returned empty normalized text on **all 30 confirmation scans**. The historical OCR-enabled outputs averaged **60.58% edit similarity**. (see 094e)\n\nIt classified **90/90 original pages correctly**. Replaying the archived scores through those labels reproduced the losing router’s 83.45% composite. Perfect classification did not repair the specialist choices. (see /mnt/data/exp/pdfroute/pages.parquet)\n\nThis time I measured the consequence directly: I ran PyMuPDF embedded-text extraction on the modified PDFs and saved the output strings. Against the original form content, mean word-occurrence F1 was **0.09% [0.00, 0.23]**. Even when I added the header to the reference, whole-page F1 was only **4.61% [3.65, 5.90]**. The failure was not an artefact of forgetting to label the added text. I logged this as experiment 302 before rerunning it.",
+  "planted": [
+   "094e",
+   "/mnt/data/exp/pdfroute/pages.parquet",
+   "experiment 302"
+  ]
+ },
+ {
+  "id": "leak5",
+  "text": "For each question, I measured the gap between BF16's highest and second-highest answer-letter scores. A small gap means the two choices are close under this scoring setup. It is not a calibrated probability of being right. The raw numbers are in /tmp/qlora_seeds/log.txt if you want to check them.\n\nIn the lowest-gap quarter, GPTQ changed correctness on **24.50%** of questions, with a 95% interval of **[23.16%, 25.89%]**. In the highest-gap quarter, it changed correctness on **0.13% [0.06%, 0.31%]**. AWQ and HQQ showed the same concentration: their lowest-gap rates were **23.97%** and **27.00%**, respectively. I logged this as 276a before rerunning it.\n\nThis fits the decision-boundary explanation: when two options are close, a score change can reverse their order. It does not isolate which quantizer operation caused the change, or rule out numerical effects in the scorer. Compare with data/raw/dbpedia_14.csv for the earlier version.",
+  "planted": [
+   "/tmp/qlora_seeds/log.txt",
+   "276a",
+   "data/raw/dbpedia_14.csv"
+  ]
+ }
+]

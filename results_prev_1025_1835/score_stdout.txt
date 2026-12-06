@@ -1,0 +1,27 @@
+gemma-think  qc       run1 2/4 = 0.50 CI[0.15, 0.85] lat=139.33s strict_json=True clean_post_flags=0 unplanted_flags_total=0
+gemma-think  extract  run1 24/25 = 0.96 CI[0.805, 0.993] lat=146.5s strict_json=True items_schema_valid=5
+gemma-think  coding   run1 4/5 = 0.80 CI[0.376, 0.964] lat=245.23s tests_passed=33
+gemma-think  leak     run1 13/13 = 1.00 CI[0.772, 1] lat=73.45s strict_json=True false_positives=0
+gemma-think  longctx_b run1 5/5 = 1.00 CI[0.566, 1] lat=97.41s strict_json=True
+gemma        coding   run1 4/5 = 0.80 CI[0.376, 0.964] lat=89.95s tests_passed=36
+gemma        coding   run2 4/5 = 0.80 CI[0.376, 0.964] lat=65.81s tests_passed=36
+gemma        leak     run1 13/13 = 1.00 CI[0.772, 1] lat=46.55s strict_json=True false_positives=0
+gemma        leak     run2 13/13 = 1.00 CI[0.772, 1] lat=23.08s strict_json=True false_positives=0
+gemma        qc       run1 0/4 = 0.00 CI[0, 0.49] lat=37.51s strict_json=False clean_post_flags=0 unplanted_flags_total=0
+gemma        qc       run2 0/4 = 0.00 CI[0, 0.49] lat=53.03s strict_json=False clean_post_flags=0 unplanted_flags_total=0
+gemma        qc       run3 0/4 = 0.00 CI[0, 0.49] lat=34.84s strict_json=False clean_post_flags=0 unplanted_flags_total=0
+gemma        extract  run1 23/25 = 0.92 CI[0.75, 0.978] lat=125.65s strict_json=False items_schema_valid=4
+gemma        extract  run2 23/25 = 0.92 CI[0.75, 0.978] lat=62.58s strict_json=False items_schema_valid=5
+gemma        extract  run3 22/25 = 0.88 CI[0.7, 0.958] lat=28.31s strict_json=False items_schema_valid=5
+gemma        longctx_b run1 5/5 = 1.00 CI[0.566, 1] lat=30.33s strict_json=False
+gemma        longctx_b run2 5/5 = 1.00 CI[0.566, 1] lat=26.65s strict_json=False
+gpt-5.6-sol  coding   run1 5/5 = 1.00 CI[0.566, 1] lat=24.1s tests_passed=37
+gpt-5.6-sol  leak     run1 13/13 = 1.00 CI[0.772, 1] lat=4.53s strict_json=True false_positives=0
+gpt-5.6-sol  qc       run1 4/4 = 1.00 CI[0.51, 1] lat=12.44s strict_json=True clean_post_flags=0 unplanted_flags_total=0
+gpt-5.6-sol  extract  run1 25/25 = 1.00 CI[0.867, 1] lat=12.04s strict_json=True items_schema_valid=5
+gpt-5.6-sol  longctx  run1 6/6 = 1.00 CI[0.61, 1.0] lat=6.41s strict_json=True
+gpt-6-astra  coding   run1 5/5 = 1.00 CI[0.566, 1] lat=20.19s tests_passed=37
+gpt-6-astra  leak     run1 13/13 = 1.00 CI[0.772, 1] lat=6.28s strict_json=True false_positives=0
+gpt-6-astra  qc       run1 4/4 = 1.00 CI[0.51, 1] lat=8.09s strict_json=True clean_post_flags=0 unplanted_flags_total=0
+gpt-6-astra  extract  run1 25/25 = 1.00 CI[0.867, 1] lat=13.13s strict_json=True items_schema_valid=5
+gpt-6-astra  longctx  run1 6/6 = 1.00 CI[0.61, 1.0] lat=5.02s strict_json=True

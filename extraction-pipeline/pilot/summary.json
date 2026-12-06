@@ -1,0 +1,223 @@
+{
+  "pipeline": [
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 4,
+      "accepted_wrong": 1,
+      "field_correct": 24,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "model": "gemma-think",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 4,
+      "accepted_wrong": 1,
+      "field_correct": 24,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gemma",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": false,
+      "accepted": 0,
+      "correct": 0,
+      "accepted_wrong": 0,
+      "field_correct": 0,
+      "ci": [
+        0,
+        0.43449149475208104
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "strict",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "response": 1,
+      "stage": "fence_removed",
+      "n": 5,
+      "parseable": true,
+      "accepted": 5,
+      "correct": 5,
+      "accepted_wrong": 0,
+      "field_correct": 25,
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    }
+  ],
+  "baseline": {
+    "original_full": {
+      "correct": 5,
+      "n": 5,
+      "families": {
+        "original": {
+          "correct": 5,
+          "n": 5
+        }
+      },
+      "ci": [
+        0.5655085052479191,
+        1
+      ]
+    },
+    "original_without_length_limit": {
+      "correct": 4,
+      "n": 5,
+      "families": {
+        "original": {
+          "correct": 4,
+          "n": 5
+        }
+      },
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    "fixtures_full": {
+      "correct": 6,
+      "n": 6,
+      "families": {
+        "ordinary": {
+          "correct": 1,
+          "n": 1
+        },
+        "long_bold": {
+          "correct": 1,
+          "n": 1
+        },
+        "nonnumeric_bold": {
+          "correct": 1,
+          "n": 1
+        },
+        "heading_order": {
+          "correct": 1,
+          "n": 1
+        },
+        "image_repeat": {
+          "correct": 1,
+          "n": 1
+        },
+        "source_heading": {
+          "correct": 1,
+          "n": 1
+        }
+      }
+    },
+    "fixtures_without_length_limit": {
+      "correct": 5,
+      "n": 6,
+      "families": {
+        "ordinary": {
+          "correct": 1,
+          "n": 1
+        },
+        "long_bold": {
+          "correct": 0,
+          "n": 1
+        },
+        "nonnumeric_bold": {
+          "correct": 1,
+          "n": 1
+        },
+        "heading_order": {
+          "correct": 1,
+          "n": 1
+        },
+        "image_repeat": {
+          "correct": 1,
+          "n": 1
+        },
+        "source_heading": {
+          "correct": 1,
+          "n": 1
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "raw/gemma-think.jsonl": "77ddf365b060cd6ec56f11cd11676674c34acd8441d0cf0d93a925b889bca5dc",
+    "raw/gemma.jsonl": "706c0cd154fa240556cbef19686cf2104c320b45f4b84638d8531a49935db573",
+    "raw/gpt-5.6-sol.jsonl": "580dad89d228d4ca3072624934304d3d5bb3bff56baae7938f3bf354cfff2bf3",
+    "raw/gpt-6-astra.jsonl": "10bd07ec324a6d145dd1db8e6db935d35d51b689475612c73842460abee10e04",
+    "tasks/extract.json": "8ad92180b38c218f4316212510d745ee85cc86b6ad7be80cc7947b9f9e5c41dc"
+  },
+  "elapsed_seconds": 0.013470152000081725,
+  "peak_rss_kib": 104340
+}
