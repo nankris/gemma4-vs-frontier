@@ -1,67 +1,40 @@
-# Gemma 4 31B vs frontier models on newsletter tasks
+# Extraction Reliability at Scale (n = 5 → n = 50): Why 78% Field Accuracy Still Leaves 66% of Posts Unshippable
 
-A small comparison of model outputs on newsletter quality checks, leak detection, extraction, coding, and long-context questions.
+Controlled 10× expansion of the 5-field newsletter metadata extraction benchmark (`5` original real newsletter posts + `10` additional real repo posts + `35` clean synthetic posts = **`50` frozen posts**, **`250` field decisions per model**) evaluating **`Qwen/Qwen3-4B`** and **`Qwen/Qwen3-8B`** (NF4, greedy FP16 compute, thinking OFF) with `10,000`-resample paired percentile bootstrap 95% confidence intervals.
 
-**Write-up:** A write-up is planned on [Tech in General](https://nandigamharikrishna.substack.com) (not yet published).
+---
 
-## Question
+## Executive Summary (Wave 3 `n = 50` GPU Expansion)
 
-How well does Gemma handle small, objectively scored versions of recurring newsletter work compared with two frontier models? The [decision rules](docs/decision-rules.md) distinguish the original evaluation from subsequent exploratory checks.
+- **High field accuracy masks low ship-readiness:** `Qwen3-4B` achieved **100.0%** schema-valid JSON and **78.0%** field accuracy (`[72.0%, 83.6%]`), yet only **34.0%** (`17/50`, `[22%, 48%]`) of posts were **ship-ready** (all 5 fields exact) — leaving **66.0% silently accepted wrong records**.
+- **Scaling 2× to `Qwen3-8B` did not improve ship-readiness:** `90.0%` schema-valid JSON (`−10.0 pp`), `72.4%` field accuracy (`−5.6 pp`), and the **identical 34.0% ship-ready rate** (`17/50`, delta `0.0 pp`).
+- **Real messy Markdown broke both models (`0/15` ship-ready):** Both models achieved `87.4%` field F1 and `48.6%` ship-ready (`17/35`) on clean synthetic Markdown, vs. **`0/15`** on real technical articles — where a single JSON formatting slip on the `12,411`-token `ex1–ex5` batch caused `Qwen3-8B` to drop all 5 original posts at once.
+- **Single-rule bottleneck:** Both models scored `90%–98%` on `title` and `84%–92%` on `image_count`, but collapsed to **`48.0%`** on `first_bold_number` (`**bold**` span containing a digit and `<= 40` chars).
 
-## Setup
+---
 
-The saved tasks contain five posts for quality control, five paragraphs for leak detection, five posts for extraction, five coding functions, and six long-context questions. The shortened long-context task has five questions. See `tasks/` for the inputs and labels. The tasks use published newsletter text and planted synthetic examples; there is no external benchmark dataset.
+## Main Results (`n = 50` Posts, `250` Fields per Model)
 
-Gemma (`gemma-4-31b-it`) was called through the Gemini free API at temperature 0.2 with minimal thinking for three runs; the first is primary. GPT-6 Astra and GPT-5.6 Sol were called through the Codex CLI once each with default reasoning. The high-thinking and single-post quality-control checks are exploratory. Calls used hosted inference; local analysis runs on CPU. The original hardware used by the services is not recorded.
-
-## Results
-
-Primary scores are copied from [results/RESULTS_TABLE.md](results/RESULTS_TABLE.md); the table also reports intervals and run-to-run variation.
-
-| Task | Gemma | GPT-6 Astra | GPT-5.6 Sol |
+| Metric | Qwen3-4B (95% CI) | Qwen3-8B (95% CI) | Delta 8B − 4B (95% CI) |
 |---|---:|---:|---:|
-| Planted QC errors found | 0/4 | 4/4 | 4/4 |
-| Planted leaks found | 13/13 | 13/13 | 13/13 |
-| Extraction fields correct | 23/25 | 25/25 | 25/25 |
-| Coding functions passing | 4/5 | 5/5 | 5/5 |
-| Long-context answers | could not run | 6/6 | 6/6 |
-| Shortened long-context answers, post-hoc | 5/5 | 5/5 | 5/5 |
+| **Schema-Valid JSON** | **100.0%** [100.0, 100.0] | 90.0% [80.0, 98.0] | −10.0 pp [−20.0, −2.0] |
+| **Field Accuracy** | **78.0%** [72.0, 83.6] | 72.4% [63.6, 80.4] | −5.6 pp [−11.2, +0.0] |
+| **Field Micro-F1** | **78.0%** [72.0, 83.6] | 76.2% [69.6, 82.4] | −1.8 pp [−6.3, +2.7] |
+| **Ship-Ready (All 5 Exact)** | **34.0%** [22.0, 48.0] | **34.0%** [20.0, 48.0] | 0.0 pp [−14.0, +14.0] |
+| **Silently Accepted Wrong** | 66.0% [52.0, 78.0] | 56.0% [42.0, 70.0] | −10.0 pp [−26.0, +6.0] |
 
-The later [extraction analysis](extraction-pipeline/README.md) shows that schema validation can accept incorrect fields. The deterministic parser matches the saved documents and fixtures but has known Markdown edge cases ([control](verification/commonmark_reference_control/README.md)).
+![Ship-Readiness Funnel on 50 Posts](wave3-colab/figures/r51_ship_readiness_funnel.png)
+
+![Per-Field Accuracy Breakdown](wave3-colab/figures/r51_per_field_breakdown.png)
+
+---
 
 ## Reproduce
 
-From a fresh clone, create an environment and install the dependencies for the optional charts and CommonMark control:
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python scoring/score.py
-python scoring/tables.py
-python scoring/figures.py
-python extraction-pipeline/analyze.py
-python verification/recompute_from_raw.py
-python verification/commonmark_reference_control/run_control.py
+```bash
+pip install torch transformers bitsandbytes accelerate numpy
+python wave3-colab/r51_extraction_colab.py --pilot   # 5-post smoke check
+python wave3-colab/r51_extraction_colab.py           # Full 50-post GPU run (~18 min on T4)
 ```
 
-These commands use CPU and committed tasks and responses, require no model calls, and overwrite generated outputs in the clone. The scorer executes saved model-generated Python: run it only with trusted inputs and in an isolated environment. The extraction summary also records runtime, memory use, and input hashes, which can differ across runs.
-
-To collect fresh responses, install and authenticate the Codex CLI for the frontier models, or set `GEMINI_API_KEY` in the environment for Gemma. Calls use external hosted services and may incur charges or require a paid subscription; no local GPU is required. For example, `python run.py gemma qc 1` runs one category unless that model/category/run is already saved. Use a new run number to append a fresh response. Available categories are defined in `prompts.py`; `qc_single` is a Gemma-only exploratory category. Fresh responses can differ from the saved results.
-
-`build_tasks.py` reconstructs the text-derived tasks only if the original source-post directory is supplied as `TIG_POSTS_DIR`, with each post at `<slug>/post.final.md`. These source files are not included; the committed task files suffice for offline scoring. The builder does not regenerate the coding task.
-
-## Repository layout
-
-- `tasks/`, `prompts.py`, and `build_tasks.py`: task inputs, prompts, and task construction.
-- `raw/`, `run.py`: saved model responses and collection script.
-- `scoring/`, `results/`, `figures/`: scoring, tables, and plots.
-- `extraction-pipeline/`, `verification/`: offline follow-ups and checks.
-
-## Licences
-
-Code is under the [MIT licence](LICENSE). Gemma was accessed as a hosted model; its model-card licence terms have not been verified in this offline review. GPT-6 Astra and GPT-5.6 Sol were accessed as hosted services; their model-card licence terms are not recorded here and service terms apply. The newsletter text in the task files is included, but its redistribution licence is not specified; the rights to any third-party material embedded in it need review. No model weights or source-post collection are redistributed. Model and text rights should be confirmed before further distribution.
-
-## Caveats
-
-The sample is small and task-specific, with wide uncertainty intervals; the task builder uses a single seed. The shortened long-context task, high-thinking runs, and single-post QC were added after the initial setup. Gemma could not run the original long-context prompt on the free tier. The QC single-post comparison does not establish that batching caused the difference. Field accuracy does not establish document reliability. The parser is tailored to the contract and fails some CommonMark edge cases. Original extraction input hashes predate later appended raw responses; the analysis rows still reproduce. Source-post and model licensing details remain to be verified.
+Frozen dataset (`wave3-colab/r51_items_50.jsonl`), all 20 raw batch outputs (`wave3-colab/results/`), charts (`wave3-colab/figures/`), and v4 draft (`editorial/substack_222141506_v4.md`) are included alongside the original 5-post pilot.
